@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>DP Maker — Wisdom Ernakulam District Conference 2027</title>
+  <meta name="description" content="Create your WhatsApp & Facebook profile picture with the official Wisdom Islamic Organization Ernakulam District Mujahid Adarsha Sammelanam 2027 frame. Upload, crop, and download instantly." />
+
+  <!-- Open Graph tags for crisp WhatsApp / Facebook link previews -->
+  <meta property="og:title" content="DP Maker — Ernakulam District Mujahid Adarsha Sammelanam 2027" />
+  <meta property="og:description" content="Add your photo to the official conference frame. Crop, adjust, and download in seconds — 100% private & free." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/frame.png" />
+  <meta name="theme-color" content="#050748" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Wisdom Islamic Organization • Ernakulam
+      </div>
+      <h1 class="title">Create Your Official DP</h1>
+      <p class="subtitle-ml" lang="ml">എറണാകുളം ജില്ല മുജാഹിദ് ആദർശ സമ്മേളനം</p>
+      <p class="event-meta">2027 January 10 • Pallikkara</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left / Top: Live Interactive Canvas Stage -->
+    <section class="stage-section" aria-label="DP Preview and Editor">
+      <div class="stage-card">
+        <div
+          id="canvasWrapper"
+          class="canvas-wrapper"
+          role="region"
+          aria-label="Profile picture canvas editor. Drag to move your photo or pinch to zoom."
+        >
+          <canvas id="dpCanvas" width="1200" height="1200"></canvas>
+
+          <!-- Empty-state overlay inside the circular cutout -->
+          <button type="button" id="uploadOverlayBtn" class="upload-overlay" aria-label="Upload your photo">
+            <div class="upload-overlay-circle">
+              <svg class="icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span class="overlay-title">Tap to Upload Photo</span>
+              <span class="overlay-hint">or drag &amp; drop here</span>
+            </div>
+          </button>
+
+          <!-- Optional circular crop guide for WhatsApp/FB DP -->
+          <div id="circleGuide" class="circle-guide" aria-hidden="true"></div>
+
+          <!-- Frame loading spinner -->
+          <div id="frameLoader" class="frame-loader" role="status" aria-live="polite">
+            <div class="spinner"></div>
+            <span>Loading frame…</span>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <p id="gestureHint" class="gesture-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Upload a portrait photo for best results.</span>
+          </p>
+
+          <label class="toggle-chip" for="circleGuideToggle">
+            <input type="checkbox" id="circleGuideToggle" />
+            <span>Circle Preview</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right / Bottom: Controls Panel -->
+    <section class="controls-section" aria-label="Image Controls">
+      <div class="controls-card">
+        <!-- Hidden file input -->
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/*"
+          class="sr-only"
+          aria-label="Choose a photo from your device"
+        />
+
+        <!-- Primary Step 1: Upload -->
+        <div class="control-group">
+          <div class="step-label">
+            <span class="step-num">1</span>
+            <span>Choose Your Photo</span>
+          </div>
+          <button type="button" id="uploadBtn" class="btn btn-secondary btn-full">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span id="uploadBtnText">Upload Photo</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Crop & Adjust -->
+        <div id="editControls" class="control-group edit-controls disabled" aria-disabled="true">
+          <div class="step-label">
+            <span class="step-num">2</span>
+            <span>Adjust &amp; Crop</span>
+          </div>
+
+          <!-- Zoom Slider -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <label for="zoomSlider">Zoom</label>
+              <span id="zoomValue" class="slider-value">100%</span>
+            </div>
+            <div class="slider-row">
+              <button type="button" id="zoomOutBtn" class="icon-btn" aria-label="Zoom out" title="Zoom out">−</button>
+              <input
+                type="range"
+                id="zoomSlider"
+                min="0.5"
+                max="4"
+                step="0.01"
+                value="1"
+                disabled
+              />
+              <button type="button" id="zoomInBtn" class="icon-btn" aria-label="Zoom in" title="Zoom in">+</button>
+            </div>
+          </div>
+
+          <!-- Quick Actions: Rotate / Flip / Center -->
+          <div class="tool-grid">
+            <button type="button" id="rotateLeftBtn" class="tool-btn" disabled title="Rotate left 90°">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span>Left</span>
+            </button>
+
+            <button type="button" id="rotateRightBtn" class="tool-btn" disabled title="Rotate right 90°">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+              <span>Right</span>
+            </button>
+
+            <button type="button" id="flipBtn" class="tool-btn" disabled title="Flip horizontally">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3" />
+                <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+                <line x1="12" y1="2" x2="12" y2="22" stroke-dasharray="2 2" />
+              </svg>
+              <span>Flip</span>
+            </button>
+
+            <button type="button" id="resetBtn" class="tool-btn" disabled title="Reset position & zoom">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Download & Share -->
+        <div class="control-group">
+          <div class="step-label">
+            <span class="step-num">3</span>
+            <span>Save &amp; Share</span>
+          </div>
+
+          <button type="button" id="downloadBtn" class="btn btn-primary btn-full" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download DP (HD)</span>
+          </button>
+
+          <button type="button" id="shareBtn" class="btn btn-teal btn-full" disabled hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Share to WhatsApp / Social</span>
+          </button>
+        </div>
+
+        <!-- Privacy reassurance -->
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span><strong>100% Private:</strong> Your photo is processed right on your device and is never uploaded to any server.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Made for public use • Wisdom Islamic Organization, Ernakulam District</p>
+      <p class="footer-sub">Optimized for WhatsApp, Facebook &amp; Instagram profile pictures (1200×1200 HD PNG).</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
